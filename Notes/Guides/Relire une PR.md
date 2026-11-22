@@ -91,4 +91,4 @@ L'auteur de la PR :
 
 1. clique sur **Squash and merge**, en gardant le titre de la PR comme message ;
 2. clique sur **Delete branch** ;
-3. ferme l'issue liée, comme l'explique [[Guide des issues GitHub#6.6 Clôturer]].
+3. vérifie que l'issue liée s'est fermée toute seule, comme l'explique [[Guide des issues GitHub#6.6 Clôturer]].

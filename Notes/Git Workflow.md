@@ -113,7 +113,7 @@ git pull
 git branch -D feat/web-basic-chat     # -D car après un squash git ne voit pas la branche comme mergée
 ```
 
-Ferme l'issue liée : sa carte passe dans **Terminé** (voir [[Guide des issues GitHub#6.6 Clôturer]]).
+L'issue liée par `Closes #<n>` se ferme toute seule au merge, et sa carte passe dans **Terminé** : vérifier qu'elle est bien fermée (voir [[Guide des issues GitHub#6.6 Clôturer]]).
 
 ## 6. Release vers main
 
