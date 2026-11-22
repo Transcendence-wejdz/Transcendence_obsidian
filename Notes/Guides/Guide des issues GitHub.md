@@ -13,7 +13,7 @@ Lien retour : [[Home]] · Aide : [[Aide]]
 | **Public** | Tous les membres de l'équipe, sans prérequis sur GitHub |
 | **Dépôt** | [`Transcendence-wejdz/ft_transcendence`](https://github.com/Transcendence-wejdz/ft_transcendence) |
 | **Voir aussi** | [[Git Workflow]] (branches, commits, PR) · [[Relire une PR]] |
-| **Dernière mise à jour** | 16 novembre 2026 |
+| **Dernière mise à jour** | 22 novembre 2026 |
 
 Tout se fait sur le site GitHub, sauf les commandes `git` pour récupérer une branche.
 
@@ -169,18 +169,17 @@ git push
 1. Sur GitHub, cliquer sur le bandeau **Compare & pull request**.
 2. Choisir **base : `develop`**.
 3. Écrire le titre au format Conventional Commit, par exemple `feat(web): add the friends list page`.
-4. Remplir le modèle de PR. Dans la partie **What & why**, ajouter `Issue: #81` (le numéro de l'issue) : la PR apparaîtra dans l'historique de l'issue.
+4. Remplir le modèle de PR. Dans la partie **What & why**, écrire `Closes #81` (le numéro de l'issue) : la PR est liée à l'issue, et l'issue se fermera toute seule au merge. Si la PR ne termine qu'une partie de l'issue, écrire `Part of #81` à la place.
 5. Dans la barre latérale → **Reviewers** : demander deux relecteurs. Voir [[Relire une PR]].
 6. Passer la carte en **En review**.
 
-> **Important.** Le mot-clé `Closes #81` ne ferme l'issue que pour une PR fusionnée dans `main`. Nos PR visent `develop`, donc l'issue se ferme à la main (§6.6).
+> **Important.** `develop` est la branche par défaut du dépôt : une issue liée à une PR (mot-clé `Closes #81` dans la description, ou barre latérale de la PR → **Development**) se ferme automatiquement au merge de la PR dans `develop`. Ne jamais lier ainsi une issue que la PR ne termine pas, par exemple une issue parente découpée en plusieurs PR : utiliser `Part of #81`, qui ne ferme rien.
 
 ### 6.6 Clôturer
 Une fois la PR fusionnée :
-1. Ouvrir l'issue et ajouter un commentaire, par exemple `Merged in #95`.
-2. Cliquer sur **Close issue**.
-3. La carte passe automatiquement dans **Terminé**, et la progression de l'epic se met à jour.
-4. Si le comportement de l'application a changé, mettre à jour la note Obsidian du module.
+1. Vérifier que l'issue est fermée : son historique affiche « closed this as completed in #95 ». Sinon (PR mal liée), ajouter le commentaire `Merged in #95` et cliquer sur **Close issue**.
+2. La carte passe automatiquement dans **Terminé**, et la progression de l'epic se met à jour.
+3. Si le comportement de l'application a changé, mettre à jour la note Obsidian du module.
 
 ---
 
@@ -296,7 +295,7 @@ Dans la mauvaise epic : menu `⋯` de la sous-issue → **Remove sub-issue**. Pu
 Ouvrir l'issue et cliquer sur **Reopen issue**, en bas de la page.
 
 **La PR n'apparaît pas dans l'issue.**
-Ajouter `Issue: #81` dans la description de la PR, ou, dans la barre latérale de la PR → **Development** → choisir l'issue.
+Ajouter `Closes #81` dans la description de la PR, ou, dans la barre latérale de la PR → **Development** → choisir l'issue.
 
 **Je ne sais pas à quelle epic rattacher une tâche.**
 Poser la question en réunion ou sur Discord. En attendant, créer l'issue sans parent : le Product Owner la rangera.
