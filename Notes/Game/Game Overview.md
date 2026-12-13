@@ -3,14 +3,15 @@ graph-size: 300
 ---
 #Main #game
 
-Vue d'ensemble du projet Unity (`UnityProject/`, Unity 6000.5.6f1). Jeu top-down "Vampire Survivors"-like multijoueur visant 3 modes : co-op 4 joueurs, 2v2, et 3v1 asymétrique (horde leader). Seul le **co-op** est implémenté dans le code actuel ; 2v2 et horde-leader restent à faire.
+Vue d'ensemble du projet Unity (`UnityProject/`, Unity 6000.5.6f1). Jeu top-down "Vampire Survivors"-like multijoueur visant 3 modes : co-op 4 joueurs, 2v2, et 3v1 asymétrique (horde leader). Modes actuels : Solo/Coop, Versus, Arena. Le 3v1 n'est pas fait.
 
-Seul le **build WebGL exporté** de ce projet est destiné à atterrir dans `web/public/game/` — voir [[Web Overview]]. Le code source Unity n'a aucun lien avec `web/` autrement.
+Le build WebGL va dans `web/backend/sveltekit/static/public/game/`. Le jeu parle au site via [[Game API]] et `WebProfileBridge`, voir [[Web Overview]].
 
 ## Scènes (`UnityProject/Assets/Scenes/`)
 
 - `Lobby.unity` — scène d'entrée (build index 0), pas de scène "main menu" séparée
 - `Coop.unity` — mode co-op
+- `Versus.unity`, `Arena.unity`, `Boss.unity`
 - `Test/GameplayTest.unity` : scène de test, hors flow livré
 
 ## Modules de scripts (`UnityProject/Assets/Scripts/`)
@@ -23,7 +24,15 @@ Seul le **build WebGL exporté** de ce projet est destiné à atterrir dans `web
 - [[UI]] — HUD, menus, lobby roster, settings/keybinds
 - [[Core]] — pause, settings persistés, loading screen, sorting layer auto
 - [[Interaction]] — système "press E" pour les PNJ du Lobby
-- [[Friends]] — liste d'amis + invitations
+- [[Friends]] — amis du site + invitations
+- [[Run]] / [[Versus]] — vagues, XP, portail, modes en équipes
+- [[Boss]]
+- [[Classes]] / [[Monk]]
+- [[Buildings]] — bâtiments du Pawn
+- [[Lobby]] — village, terrain d'entraînement
+- [[Progression]] — or, upgrades, niveaux de map
+- [[Audio]], [[Rendering]], [[Localization]]
+- [[Dev Menu]], [[Editor]]
 
 ## Pattern transversal
 

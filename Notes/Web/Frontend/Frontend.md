@@ -9,7 +9,7 @@ fichiers:
 
 Lien retour : [[Web Overview]]
 
-Le site est une app **SvelteKit** (Svelte 5, TypeScript, `adapter-node`) dans `web/backend/sveltekit/`. Elle sert à la fois les pages et l'API `/api/…`. État au 19/11/2026.
+Le site est une app **SvelteKit** (Svelte 5, TypeScript, `adapter-node`) dans `web/backend/sveltekit/`. Elle sert à la fois les pages et l'API `/api/…`. État au 13/12/2026.
 
 ## Stack
 
@@ -19,14 +19,14 @@ Le site est une app **SvelteKit** (Svelte 5, TypeScript, `adapter-node`) dans `w
 | Composants interactifs (menus, listes, fenêtres) | Bits UI |
 | Toasts | svelte-sonner |
 | Traductions | Paraglide (en, fr, es) |
-| Polices | `@fontsource` (Pirata One, Pixelify Sans, Inter), servies par le site |
+| Polices | `@fontsource` (Pirata One, Pixelify Sans, Inter) + Alagard (titres, chiffres), servies par le site |
 | Maquette de référence | V3, en HTML statique (hors repo) |
 
 ## Arborescence
 
 - <a href="#vault://../web/backend/sveltekit/src/routes" class="LinkRelativeTo">src/routes/</a>
-  - `(public)/` : accueil, `login`, `register`, `about`, `privacy`, `terms`, `styleguide` (dev seulement)
-  - `(app)/` : pages réservées aux joueurs connectés : `game`, `settings`, `friends-list`
+  - `(public)/` : accueil, `login`, `register`, `about`, `how-to-play`, `privacy`, `terms`, `styleguide` (dev seulement)
+  - `(app)/` : pages réservées aux joueurs connectés : `game`, `settings`, `friends-list`, `chat`, `profile`, `leaderboard`
   - `api/` : les endpoints
   - `+error.svelte` (404 / 500) et `src/error.html` (secours si le layout plante)
 - <a href="#vault://../web/backend/sveltekit/src/hooks.server.ts" class="LinkRelativeTo">src/hooks.server.ts</a> : à chaque requête, lit la session et redirige vers `/login?redirectTo=…` pour les pages de `(app)/`
@@ -41,14 +41,14 @@ Le site est une app **SvelteKit** (Svelte 5, TypeScript, `adapter-node`) dans `w
 | Page | État |
 |---|---|
 | `+error.svelte`, `/about`, `/privacy`, `/terms` | ✅ Faites d'après la maquette. `/about` : CTA et équipe à finaliser |
-| `/` | Refaite d'après la maquette V3, traduite (branche `feat/web-home-page`, PR à ouvrir) |
-| `/how-to-play` | Maquette faite, page à coder |
-| `/login`, `/register` | Anciennes versions, à refaire avec les composants |
-| `/settings` | Ancienne version. Prévue en 3 sections : Profil, Compte, Préférences |
+| `/` | ✅ |
+| `/how-to-play` | ✅ |
+| `/login`, `/register` | ✅ |
+| `/settings` | ✅ |
 | `/game` | ✅ Charge le build Unity ; la Topbar n'apparaît qu'au survol |
-| `/friends-list` | Faite par A et erbuffet |
-| `/profile/[name]`, `/leaderboard` | À faire |
-| `/chat`, notifications | À faire (A) |
+| `/friends-list` | ✅ Refaite d'après la V3, voir [[Web Friends]] |
+| `/profile/[name]`, `/leaderboard` | ✅ Voir [[Leaderboards]] |
+| `/chat`, notifications | ✅ Voir [[Chat]] |
 
 **Décidé le 17/11/2026 : pas d'OAuth 42 ni de 2FA**, seulement email et mot de passe. Les maquettes `login-2fa` et `settings-security` sont gardées au cas où.
 

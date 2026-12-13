@@ -1,17 +1,16 @@
 ---
 graph-size: 200
-fichiers:
-  - "[[server.js]]"
 ---
 #module #web
 
-Serveur web minimal : scaffold Node.js brut, pas de framework.
+Lien retour : [[Web Overview]]
 
-## Fichiers
+App SvelteKit (`adapter-node`) dans `web/backend/sveltekit/`, pages + API `/api/…`.
 
-- <a href="#vault://../web/server.js" class="LinkRelativeTo">server.js</a> — serveur statique `node:http` brut (pas de framework) servant `web/public/`
-- <a href="#vault://../web/Dockerfile" class="LinkRelativeTo">Dockerfile</a> — image du service web
+- `server.mjs` : serveur HTTP + WebSocket `/ws`, un seul process Node
+- `src/lib/server/` : logique serveur par domaine
+- PostgreSQL via Prisma
 
 ## Connexions
 
-- Conteneurisé et orchestré par [[Infra]]
+- [[Database]], [[Auth]], [[Realtime]], [[Game API]], [[Frontend]]
